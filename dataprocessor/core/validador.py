@@ -26,6 +26,8 @@ def data_valida(texto_data):
 
 def validar_cliente(cliente):
     erros = []
+    if cliente.id is None:
+        erros.append("id inválido")
     if not (cliente.nome or "").strip():
         erros.append("nome vazio")
     if not email_valido(cliente.email):
@@ -40,6 +42,8 @@ def validar_cliente(cliente):
 
 def validar_transacao(transacao, ids_clientes, config):
     erros = []
+    if transacao.id is None:
+        erros.append("id inválido")
     if transacao.cliente_id not in ids_clientes:
         erros.append(f"cliente_id inexistente: {transacao.cliente_id}")
 

@@ -1,38 +1,34 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class Cliente:
-    id: int
+    id: int | None
     nome: str
     email: str
-    idade: int
+    idade: int | None
     cidade: str
     data_cadastro: str
 
     @property
-    def identificacao(self):
-        return f"#{self.id} - {self.nome}"
+    def identificacao(self) -> str:
+        return f"#{self.id} {self.nome}"
 
 
 @dataclass(frozen=True)
 class Transacao:
-    id: int
-    cliente_id: int
-    valor: float
+    id: int | None
+    cliente_id: int | None
+    valor: float | None
     categoria: str
     data: str
     status: str
 
     @property
-    def esta_aprovada(self):
+    def esta_aprovada(self) -> bool:
         return self.status == "aprovado"
 
-
-@dataclass(frozen=True)
-class Resultado:
-    clientes: list
-    transacoes: list
-    clientes_invalidos: list
-    transacoes_invalidas: list
-    metricas: dict = field(default_factory=dict)
+    @property
+    def resumo(self) -> str:
+        valor = "sem valor" if self.valor is None else f"R$ {self.valor:.2f}"
+        return f"#{self.id} | {valor} | {self.status or 'sem status'}"
